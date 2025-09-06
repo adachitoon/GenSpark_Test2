@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お金の教養レベル診断 〜自分の立ち位置を知ろう〜</title>
+    
+    <!-- OGP設定（LINEプレビュー対応） -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="お金の教養レベル診断 〜自分の立ち位置を知ろう〜">
+    <meta property="og:description" content="たった3分で、あなたの投資準備レベルをチェック！5つの質問に答えるだけで、お金の教養を4段階で診断し、具体的なアドバイスをお届けします。">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=1200&h=630&fit=crop&crop=center">
+    <meta property="og:url" content="">
+    <meta property="og:site_name" content="お金の教養レベル診断">
+    <meta property="og:locale" content="ja_JP">
+    
+    <!-- Twitter Card設定 -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="お金の教養レベル診断 〜自分の立ち位置を知ろう〜">
+    <meta name="twitter:description" content="たった3分で、あなたの投資準備レベルをチェック！5つの質問に答えるだけで、お金の教養を4段階で診断し、具体的なアドバイスをお届けします。">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=1200&h=630&fit=crop&crop=center">
+    
+    <!-- 一般的なメタタグ -->
+    <meta name="description" content="たった3分で、あなたの投資準備レベルをチェック！5つの質問に答えるだけで、お金の教養を4段階で診断し、具体的なアドバイスをお届けします。">
+    <meta name="keywords" content="投資診断,お金の教養,資産運用,NISA,iDeCo,投資初心者,マネー診断,金融リテラシー">
+    <meta name="author" content="お金の教養レベル診断">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- スタート画面 -->
+    <div id="start-screen" class="screen active">
+        <div class="container">
+            <header class="header">
+                <i class="fas fa-coins"></i>
+                <h1>お金の教養レベル診断</h1>
+                <p class="subtitle">〜自分の立ち位置を知ろう〜</p>
+            </header>
+            
+            <main class="main-content">
+                <div class="catch-copy">
+                    <h2>あなたのお金の教養、今どのレベル？</h2>
+                    <p class="description">たった3分で、投資を始める準備ができているかチェック！</p>
+                </div>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-clock"></i>
+                        <span>3分で完了</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-chart-line"></i>
+                        <span>4段階で診断</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>具体的アドバイス</span>
+                    </div>
+                </div>
+                
+                <button id="start-button" class="primary-button">
+                    <i class="fas fa-play"></i>
+                    診断を始める
+                </button>
+            </main>
+        </div>
+    </div>
+
+    <!-- 診断画面 -->
+    <div id="diagnosis-screen" class="screen">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+                <span class="progress-text" id="progress-text">1 / 5</span>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-number" id="question-number">Q1</div>
+                <h2 class="question-text" id="question-text"></h2>
+                
+                <div class="options-container" id="options-container">
+                    <!-- オプションは動的に生成 -->
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button id="prev-button" class="secondary-button" style="display: none;">
+                        <i class="fas fa-chevron-left"></i>
+                        前の質問
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ローディング画面 -->
+    <div id="loading-screen" class="screen">
+        <div class="container">
+            <div class="loading-content">
+                <div class="loading-spinner">
+                    <i class="fas fa-coins spinning"></i>
+                </div>
+                <h2>あなたのお金の教養レベルを分析中...</h2>
+                <p>少々お待ちください</p>
+                <div class="loading-bar">
+                    <div class="loading-bar-fill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 結果画面 -->
+    <div id="result-screen" class="screen">
+        <div class="container">
+            <div class="result-content">
+                <div class="result-header">
+                    <div class="level-badge" id="level-badge"></div>
+                    <h2 id="result-title"></h2>
+                    <p id="result-catchcopy"></p>
+                </div>
+                
+                <div class="result-body">
+                    <div class="explanation-section">
+                        <h3>診断結果</h3>
+                        <p id="result-explanation"></p>
+                    </div>
+                    
+                    <div class="advice-section">
+                        <h3>次のステップアップへの具体策</h3>
+                        <div id="advice-content"></div>
+                    </div>
+                </div>
+                
+                <!-- CTA セクション -->
+                <div class="cta-section">
+                    <div class="cta-header">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>プロのサポートで、投資デビューを確実に成功させませんか？</h3>
+                    </div>
+                    
+                    <div class="cta-content">
+                        <p>この診断で、あなたの現在地が明確になりました。でも、ここからが本当のスタートです。</p>
+                        <p>投資を始める時、多くの人が同じような不安を抱えています。<br>
+                        『本当に損をしないの？』『何から始めればいいの？』『自分に合った投資方法は？』</p>
+                        <p>これらの疑問に、あなた一人で答えを見つけるのは大変です。間違った情報に振り回されたり、不適切な投資で損をしてしまう可能性もあります。</p>
+                        <p>個別相談では、あなたの状況に合わせた具体的なアドバイスを提供します。収入、家族構成、将来の目標...すべてを考慮した、あなただけの投資プランを一緒に作りましょう。</p>
+                        <div class="highlight-box">
+                            <p><strong>今なら診断を受けた方限定で、通常5,000円の個別相談を【無料】でご提供しています。</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="cta-buttons">
+                        <a href="#" class="cta-button primary">
+                            <i class="fas fa-calendar-check"></i>
+                            無料個別相談を予約する
+                        </a>
+                        <a href="#" class="cta-button secondary">
+                            <i class="fas fa-download"></i>
+                            まずは資料をダウンロード
+                        </a>
+                        <a href="#" class="cta-button tertiary">
+                            <i class="fab fa-line"></i>
+                            LINE登録で投資の基礎を学ぶ
+                        </a>
+                    </div>
+                    
+                    <div class="disclaimer">
+                        <p><i class="fas fa-info-circle"></i> 
+                        ※個別相談では、特定の金融商品の勧誘は一切行いません。中立的な立場から、あなたに最適な投資方法をアドバイスします。</p>
+                    </div>
+                </div>
+                
+                <div class="restart-section">
+                    <button id="restart-button" class="secondary-button">
+                        <i class="fas fa-redo"></i>
+                        もう一度診断する
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/questions.js"></script>
+    <script src="js/diagnosis.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
